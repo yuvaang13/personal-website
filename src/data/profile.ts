@@ -241,13 +241,13 @@ export const highlights: Highlight[] = [
     icon: 'brain',
     label: 'AI & ML',
     title: 'Applied AI experiments and education tools',
-    body: 'Built Infinit AI (a MIT Solve Solver), explored RAG, APIs, fine-tuning, logistic regression, CNNs, pandas, Matplotlib, Kaggle workflows, Ollama, and modern AI coding tools.',
+    body: 'Built Infinit AI (a MIT Solve Solver), explored RAG, APIs, fine-tuning, logistic regression, CNNs, pandas, Matplotlib, Kaggle workflows, and Ollama.',
   },
   {
     icon: 'code2',
     label: 'Software',
     title: 'Practical software across web, iOS, and Python',
-    body: 'Experience with Python, Java, Vite, Electron, Next.js, Vercel, GitHub, macOS, Windows, Cursor, GitHub Copilot, Codex, Claude Code, Windsurf, and Warp.',
+    body: 'Experience with Python, Java, Vite, Electron, Next.js, Vercel, GitHub, macOS, and Windows.',
   },
   {
     icon: 'users',
@@ -330,12 +330,6 @@ export const skills: Skill[] = [
   { name: 'Kaggle', category: 'Data/ML' },
   { name: 'OpenCV', category: 'Data/ML' },
   { name: 'TensorFlow Lite', category: 'Data/ML' },
-  { name: 'Cursor', category: 'Tools' },
-  { name: 'GitHub Copilot', category: 'Tools' },
-  { name: 'Codex', category: 'Tools' },
-  { name: 'Claude Code', category: 'Tools' },
-  { name: 'Windsurf', category: 'Tools' },
-  { name: 'Warp', category: 'Tools' },
   { name: 'Puter.js', category: 'Tools' },
 ];
 

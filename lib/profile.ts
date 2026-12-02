@@ -137,13 +137,13 @@ export const highlights = [
     icon: Brain,
     label: "AI & ML",
     title: "Applied AI experiments and education tools",
-    body: "Built Infinit AI, explored RAG, APIs, fine-tuning, logistic regression, CNNs, pandas, Matplotlib, Kaggle workflows, Ollama, and modern AI coding tools.",
+    body: "Built Infinit AI, explored RAG, APIs, fine-tuning, logistic regression, CNNs, pandas, Matplotlib, Kaggle workflows, and Ollama.",
   },
   {
     icon: Code2,
     label: "Software",
     title: "Practical software across web, iOS, and Python",
-    body: "Experience with Python, Java, Vite, Electron, Next.js, Vercel, GitHub, macOS, Windows, Cursor, GitHub Copilot, Codex, Claude Code, Windsurf, and Warp.",
+    body: "Experience with Python, Java, Vite, Electron, Next.js, Vercel, GitHub, macOS, and Windows.",
   },
   {
     icon: Users,
@@ -220,12 +220,6 @@ export const skills = [
   "Fine-tuning",
   "Ollama",
   "Kaggle",
-  "Cursor",
-  "GitHub Copilot",
-  "Codex",
-  "Claude Code",
-  "Windsurf",
-  "Warp",
 ];
 
 export const educationInterests = [

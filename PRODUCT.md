@@ -41,7 +41,7 @@ Readers arrive from school applications, competition and program review, GitHub,
 
 ## Evidence on Hand
 
-- `src/data/profile.ts` — the complete content record: profile, navigation, home links, nine projects, six highlights, eight timeline entries, eight stats, nine roles, twenty-nine skills, six education interests, four contact links, and three contact notes.
+- `src/data/profile.ts` — the complete content record: profile, navigation, home links, nine projects, six highlights, eight timeline entries, eight stats, nine roles, twenty-three skills, six education interests, four contact links, and three contact notes.
 - `public/projects/auren.png`, `infinit.png`, `verus.png`, `monkmode.png` — project title plates supplied with the site.
 - No portrait photograph, no client testimonials, and no third-party case studies. Future work must not invent them.
 

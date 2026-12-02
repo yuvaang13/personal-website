@@ -61,7 +61,7 @@ lib/
 - `projects[]` — 7 projects with title, type, status, summary, details, tags, links
 - `highlights[]` — 6 featured areas with icons, labels, titles, body text
 - `timeline[]` — 8 chronological entries (year, title, body)
-- `skills[]` — 23 technology strings
+- `skills[]` — 16 technology strings
 - `educationInterests[]` — 6 interest areas
 
 **To update content**: Edit `lib/profile.ts` only. All pages consume from here.
