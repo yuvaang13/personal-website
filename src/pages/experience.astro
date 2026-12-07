@@ -85,6 +85,23 @@ const pad = (value: number) => String(value).padStart(2, '0');
       </div>
     </div>
   </section>
+
+  <!-- 04 — Community Service -->
+  <section class="section community" aria-labelledby="community-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="community-title" class="h2 sec-head__title">Community service</h2>
+        <p class="sec-head__meta">04 / Outreach<br />In progress</p>
+      </div>
+
+      <div class="community__placeholder">
+        <p class="mono community__tag">Coming soon</p>
+        <p class="body community__note">
+          This section is a work in progress — details coming soon.
+        </p>
+      </div>
+    </div>
+  </section>
 </PageShell>
 
 <style>
@@ -181,6 +198,29 @@ const pad = (value: number) => String(value).padStart(2, '0');
   .timeline__body {
     margin: 0.7rem 0 0;
     max-width: 66ch;
+    font-size: 0.96rem;
+  }
+
+  /* ------------------------------------------------------------ Community */
+
+  .community {
+    border-top: 1px solid var(--rule);
+  }
+
+  .community__placeholder {
+    padding-block: clamp(2rem, 4vw, 3.5rem);
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .community__tag {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .community__note {
+    margin: 0.75rem 0 0;
+    max-width: 44ch;
     font-size: 0.96rem;
   }
 
