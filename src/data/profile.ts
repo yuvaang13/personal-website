@@ -82,6 +82,12 @@ export interface ContactNote {
   body: string;
 }
 
+export interface VolunteerEntry {
+  dates: string;
+  activity: string;
+  hours: number;
+}
+
 export const profile: Profile = {
   name: 'Yuvaan Gulati',
   location: 'Greater Boston',
@@ -189,7 +195,7 @@ export const projects: Project[] = [
     type: 'FTC Robotics Competition',
     status: 'Active season (2025-2026)',
     summary: 'Lead programmer for FTC Team 21689. Autonomous path planning, computer vision, odometry, and driver control systems.',
-    details: 'Built the software stack for a competitive FTC robot, including autonomous path planning, computer vision, odometry-based localization, and driver control. Also contribute as the outreach, fundraising, and social media specialist, graphic designer and video editor, and builder/hardware contributor for the team. Raised $250 from the Stabile Family Foundation for the 2026-2027 season.',
+    details: 'Built the software stack for a competitive FTC robot, including autonomous path planning, computer vision, odometry-based localization, and driver control. Also contribute as the outreach, fundraising, and social media specialist, graphic designer and video editor, and builder/hardware contributor for the team. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.',
     tags: ['Robotics', 'FTC', 'Java', 'OpenCV', 'TensorFlow Lite', 'Path Planning', 'Odometry'],
     links: [],
     featured: true,
@@ -281,7 +287,7 @@ export const timeline: TimelineEntry[] = [
   { year: '2026', title: 'Open-source iOS productivity work', body: 'Built MonkMode, an iOS-first focus app that uses deep work sessions, Screen Time blocking, commitment rituals, and accountability tracking.' },
   { year: '2026', title: 'NHSEE first place with Infinit', body: 'Placed first in the Computer Science and Math category while presenting Infinit as an applied AI education project.' },
   { year: '2026', title: 'MATHCOUNTS state competitor', body: 'Placed 3rd at the Southern NH Chapter competition, reached the state competition, and placed 20th statewide.' },
-  { year: '2026', title: 'FTC Team Tesseract', body: 'Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor. Raised $250 from the Stabile Family Foundation for the 2026-2027 season.' },
+  { year: '2026', title: 'FTC Team Tesseract', body: 'Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.' },
 ];
 
 export const stats: Stat[] = [
@@ -291,7 +297,7 @@ export const stats: Stat[] = [
   { value: '1st', label: 'NHSEE 2026 Computer Science and Math' },
   { value: 'K-8', label: 'Audience for Infinit AI STEM tutoring' },
   { value: 'FTC', label: 'Lead programming and build work on Team 21689' },
-  { value: '$250', label: 'Raised from the Stabile Family Foundation for FTC Team 21689 (2026-2027 season)' },
+  { value: '$350', label: 'Raised for FTC Team 21689 — $250 from the Stabile Family Foundation and $100 from Hannaford (2026-2027 season)' },
   { value: '780', label: 'SAT Math' },
 ];
 
@@ -299,13 +305,34 @@ export const roles: Role[] = [
   { title: 'Founder / Builder — Auren', description: 'Local-only AI agent guardrail: OS-level Protection Mode, File Guard mounted-folder controls, biometric-gated Agent Detection, fail-closed by design.' },
   { title: 'FLL mentor — Bicentennial Elementary School', description: 'Coaching a FIRST LEGO League team: robot design, block coding, innovation project, and core values' },
   { title: 'Lead Programmer for FTC Team 21689, Team Tesseract', description: 'Autonomous path planning, computer vision, odometry, command-based architecture' },
-  { title: 'Outreach, fundraising, and social media specialist for Team Tesseract', description: 'Team brand, social presence, sponsorships, and community events. Raised $250 from the Stabile Family Foundation for the 2026-2027 season.' },
+  { title: 'Outreach, fundraising, and social media specialist for Team Tesseract', description: 'Team brand, social presence, sponsorships, and community events. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.' },
   { title: 'Builder and hardware contributor for Team Tesseract', description: 'Mechanical design, fabrication, and iteration cycles' },
   { title: 'Graphic designer and video editor for Team Tesseract', description: 'Team visual identity, season videos, engineering notebook layouts, sponsor materials' },
   { title: 'Graphic designer for the IHF Boston Nashua Chapter', description: 'Event flyers, social media assets, chapter branding for nonprofit health organization' },
   { title: 'Middle school math tutor at SCA', description: 'One-on-one and small group tutoring; algebra, geometry, competition prep' },
   { title: 'NorthSouth Foundation volunteer teacher for math and science', description: 'Weekend classes for elementary students; curriculum design and delivery' },
 ];
+
+export const communityService: VolunteerEntry[] = [
+  { dates: '1/1 – 2/14/26', activity: 'NSF coach — MathCounts', hours: 17 },
+  { dates: '1/1 – 1/26/26', activity: 'NSF coach — Science', hours: 6 },
+  { dates: '5/15/26', activity: 'Setup for fair @ NHSS', hours: 2 },
+  { dates: '5/15/26', activity: 'Bobcat mascot', hours: 2 },
+  { dates: '5/16/26', activity: 'Volunteer for fair @ NHSS', hours: 6 },
+  { dates: '12/10/25 – 6/10/26', activity: 'SCA math tutor', hours: 21 },
+  { dates: '6/27/26', activity: 'Volunteer for IHF Boston', hours: 2.5 },
+  { dates: '6/29 – 7/3/26', activity: 'Volunteer @ RSM summer camp', hours: 35 },
+  { dates: '6/25 – 7/10/26', activity: 'Built registration infra for IHF Boston Nashua summer camp', hours: 3 },
+  { dates: '7/20/26', activity: 'Parking / food management @ IHF Boston', hours: 5 },
+  { dates: '10/9/26', activity: 'FLL mentor', hours: 7 },
+  { dates: '10/10/26', activity: '3D printing workshop organizer / teacher', hours: 7 },
+  { dates: '11/8/26', activity: 'ASD scrimmage volunteer', hours: 10 },
+  { dates: '11/11/26', activity: 'FTC — all three YMCA-run events', hours: 10 },
+  { dates: '11/16/26', activity: 'Hollis-Brookline science fair', hours: 6 },
+  { dates: '9/10/26 – 1/22/27', activity: 'TA in math at school', hours: 70 },
+];
+
+export const communityServiceTotal = communityService.reduce((sum, entry) => sum + entry.hours, 0);
 
 export const skills: Skill[] = [
   { name: 'Python', category: 'Languages' },

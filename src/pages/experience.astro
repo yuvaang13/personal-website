@@ -3,9 +3,12 @@
 
 import PageShell from '@/layouts/PageShell.astro';
 import PageHeader from '@/components/PageHeader.astro';
-import { stats, timeline, roles } from '@/data/profile';
+import { stats, timeline, roles, communityService, communityServiceTotal } from '@/data/profile';
 
 const pad = (value: number) => String(value).padStart(2, '0');
+const totalHours = Number.isInteger(communityServiceTotal)
+  ? String(communityServiceTotal)
+  : communityServiceTotal.toFixed(1);
 ---
 
 <PageShell
@@ -91,14 +94,37 @@ const pad = (value: number) => String(value).padStart(2, '0');
     <div class="wrap">
       <div class="sec-head">
         <h2 id="community-title" class="h2 sec-head__title">Community service</h2>
-        <p class="sec-head__meta">04 / Outreach<br />In progress</p>
+        <p class="sec-head__meta">04 / Outreach<br />{communityService.length} activities, 2026</p>
       </div>
 
-      <div class="community__placeholder">
-        <p class="mono community__tag">Coming soon</p>
-        <p class="body community__note">
-          This section is a work in progress — details coming soon.
+      <div class="community__fundraise">
+        <p class="mono community__fundraise-tag">Fundraising</p>
+        <p class="body community__fundraise-note">
+          Raised <strong>$350</strong> for FTC Team 21689 — $250 from the Stabile
+          Family Foundation and $100 from Hannaford — for the 2026-2027 season.
         </p>
+      </div>
+
+      <div class="hours">
+        <div class="hours__head" aria-hidden="true">
+          <span class="mono">Dates</span>
+          <span class="mono">Activity</span>
+          <span class="mono">Hours</span>
+        </div>
+
+        {communityService.map((entry) => (
+          <div class="hours__row">
+            <span class="mono hours__dates">{entry.dates}</span>
+            <span class="hours__activity">{entry.activity}</span>
+            <span class="mono hours__val">{entry.hours}</span>
+          </div>
+        ))}
+
+        <div class="hours__row hours__row--total">
+          <span class="mono hours__dates">Total</span>
+          <span class="hours__activity" aria-hidden="true"></span>
+          <span class="mono hours__val">{totalHours}</span>
+        </div>
       </div>
     </div>
   </section>
@@ -207,21 +233,77 @@ const pad = (value: number) => String(value).padStart(2, '0');
     border-top: 1px solid var(--rule);
   }
 
-  .community__placeholder {
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+  .community__fundraise {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
     border-top: 1px solid var(--ink);
-    border-bottom: 1px solid var(--rule);
   }
 
-  .community__tag {
+  .community__fundraise-tag {
     margin: 0;
     color: var(--muted);
   }
 
-  .community__note {
+  .community__fundraise-note {
     margin: 0.75rem 0 0;
-    max-width: 44ch;
+    max-width: 60ch;
     font-size: 0.96rem;
+  }
+
+  .community__fundraise-note strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .hours {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hours__head,
+  .hours__row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr) 4.5rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .hours__head {
+    border-top-color: var(--ink);
+    color: var(--muted);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hours__dates {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+
+  .hours__activity {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .hours__val {
+    justify-self: end;
+    font-size: 0.8rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hours__row--total {
+    border-top-color: var(--ink);
+  }
+
+  .hours__row--total .hours__dates,
+  .hours__row--total .hours__val {
+    color: var(--ink);
+    font-weight: 500;
   }
 
   /* ----------------------------------------------------------------- Roles */
@@ -289,6 +371,31 @@ const pad = (value: number) => String(value).padStart(2, '0');
   }
 
   @media (max-width: 720px) {
+    .hours__head {
+      display: none;
+    }
+
+    .hours__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 1rem;
+      padding-block: 1rem;
+    }
+
+    .hours__dates {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hours__val {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .hours__activity {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
     .timeline__item {
       grid-template-columns: 1fr;
       gap: 0.75rem;
