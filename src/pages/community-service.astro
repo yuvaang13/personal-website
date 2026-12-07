@@ -1,0 +1,181 @@
+---
+// Community Service — fundraising and 2026 volunteer hours.
+
+import PageShell from '@/layouts/PageShell.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { communityService, communityServiceTotal } from '@/data/profile';
+
+const totalHours = Number.isInteger(communityServiceTotal)
+  ? String(communityServiceTotal)
+  : communityServiceTotal.toFixed(1);
+---
+
+<PageShell
+  title="Community Service — Yuvaan Gulati"
+  description="Volunteer work, mentoring, and fundraising — 209.5 service hours logged in 2026."
+>
+  <PageHeader
+    eyebrow="Community / service"
+    number="04"
+    title="Community service and outreach."
+    body="Volunteer teaching, STEM mentoring, event support, and fundraising for the teams and programs I care about."
+  />
+
+  <!-- 01 — Fundraising -->
+  <section class="section fundraising" aria-labelledby="fundraising-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="fundraising-title" class="h2 sec-head__title">Fundraising</h2>
+        <p class="sec-head__meta">01 / Sponsorships<br />$350 raised</p>
+      </div>
+
+      <div class="fundraising__note">
+        <p class="body">
+          Raised <strong>$350</strong> for FTC Team 21689 — $250 from the Stabile
+          Family Foundation and $100 from Hannaford — for the 2026-2027 season.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 — Volunteer Hours -->
+  <section class="section hours" aria-labelledby="hours-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="hours-title" class="h2 sec-head__title">2026 volunteer hours</h2>
+        <p class="sec-head__meta">02 / Hours<br />{communityService.length} activities, {totalHours} total</p>
+      </div>
+
+      <div class="hours__table">
+        <div class="hours__head" aria-hidden="true">
+          <span class="mono">Dates</span>
+          <span class="mono">Activity</span>
+          <span class="mono">Hours</span>
+        </div>
+
+        {communityService.map((entry) => (
+          <div class="hours__row">
+            <span class="mono hours__dates">{entry.dates}</span>
+            <span class="hours__activity">{entry.activity}</span>
+            <span class="mono hours__val">{entry.hours}</span>
+          </div>
+        ))}
+
+        <div class="hours__row hours__row--total">
+          <span class="mono hours__dates">Total</span>
+          <span class="hours__activity" aria-hidden="true"></span>
+          <span class="mono hours__val">{totalHours}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</PageShell>
+
+<style>
+  /* ------------------------------------------------------------ Fundraising */
+
+  .fundraising {
+    border-top: 1px solid var(--rule);
+  }
+
+  .fundraising__note {
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--ink);
+  }
+
+  .fundraising__note p {
+    margin: 0;
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+  }
+
+  .fundraising__note strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ----------------------------------------------------------------- Hours */
+
+  .hours {
+    border-top: 1px solid var(--rule);
+  }
+
+  .hours__table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hours__head,
+  .hours__row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr) 4.5rem;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .hours__head {
+    border-top-color: var(--ink);
+    color: var(--muted);
+    font-size: 0.56rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hours__dates {
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+
+  .hours__activity {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .hours__val {
+    justify-self: end;
+    font-size: 0.8rem;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hours__row--total {
+    border-top-color: var(--ink);
+  }
+
+  .hours__row--total .hours__dates,
+  .hours__row--total .hours__val {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .hours__head {
+      display: none;
+    }
+
+    .hours__row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.35rem 1rem;
+      padding-block: 1rem;
+    }
+
+    .hours__dates {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hours__val {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .hours__activity {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

@@ -113,6 +113,7 @@ export const navItems: NavItem[] = [
   { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Experience', href: '/experience' },
+  { label: 'Community Service', href: '/community-service' },
   { label: 'Contact', href: '/contact' },
 ];
 
