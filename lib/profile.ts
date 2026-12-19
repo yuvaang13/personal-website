@@ -199,7 +199,7 @@ export const timeline = [
   {
     year: "2026",
     title: "FTC Team Tesseract",
-    body: "Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor.",
+    body: "Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor. Won 1st Place Inspire Award at the Bedford qualifier in 2026.",
   },
 ];
 

@@ -196,7 +196,7 @@ export const projects: Project[] = [
     type: 'FTC Robotics Competition',
     status: 'Active season (2025-2026)',
     summary: 'Lead programmer for FTC Team 21689. Autonomous path planning, computer vision, odometry, and driver control systems.',
-    details: 'Built the software stack for a competitive FTC robot, including autonomous path planning, computer vision, odometry-based localization, and driver control. Also contribute as the outreach, fundraising, and social media specialist, graphic designer and video editor, and builder/hardware contributor for the team. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.',
+    details: 'Built the software stack for a competitive FTC robot, including autonomous path planning, computer vision, odometry-based localization, and driver control. Also contribute as the outreach, fundraising, and social media specialist, graphic designer and video editor, and builder/hardware contributor for the team. Won 1st Place Inspire Award at the Bedford qualifier in 2026. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.',
     tags: ['Robotics', 'FTC', 'Java', 'OpenCV', 'TensorFlow Lite', 'Path Planning', 'Odometry'],
     links: [],
     featured: true,
@@ -288,7 +288,7 @@ export const timeline: TimelineEntry[] = [
   { year: '2026', title: 'Open-source iOS productivity work', body: 'Built MonkMode, an iOS-first focus app that uses deep work sessions, Screen Time blocking, commitment rituals, and accountability tracking.' },
   { year: '2026', title: 'NHSEE first place with Infinit', body: 'Placed first in the Computer Science and Math category while presenting Infinit as an applied AI education project.' },
   { year: '2026', title: 'MATHCOUNTS state competitor', body: 'Placed 3rd at the Southern NH Chapter competition, reached the state competition, and placed 20th statewide.' },
-  { year: '2026', title: 'FTC Team Tesseract', body: 'Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.' },
+  { year: '2026', title: 'FTC Team Tesseract', body: 'Joined FTC Team 21689 as lead programmer, outreach/fundraising/social media specialist, graphic designer/video editor, and builder/hardware contributor. Won 1st Place Inspire Award at the Bedford qualifier in 2026. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.' },
 ];
 
 export const stats: Stat[] = [
