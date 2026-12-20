@@ -199,6 +199,7 @@ export const projects: Project[] = [
     details: 'Built the software stack for a competitive FTC robot, including autonomous path planning, computer vision, odometry-based localization, and driver control. Also contribute as the outreach, fundraising, and social media specialist, graphic designer and video editor, and builder/hardware contributor for the team. Won 1st Place Inspire Award at the Bedford qualifier in 2026. Raised $250 from the Stabile Family Foundation and $100 from Hannaford for the 2026-2027 season.',
     tags: ['Robotics', 'FTC', 'Java', 'OpenCV', 'TensorFlow Lite', 'Path Planning', 'Odometry'],
     links: [],
+    image: '/projects/tesseract.jpg',
     featured: true,
     impactOrder: 5,
   },

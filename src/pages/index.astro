@@ -42,10 +42,11 @@ const practice = [
 
 const ctaByLabel = Object.fromEntries(homeLinks.map((link) => [link.label, link]));
 
-const imageSize = (src?: string) =>
-  src?.includes('infinit')
-    ? { width: 1536, height: 1024 }
-    : { width: 1920, height: 1080 };
+const imageSize = (src?: string) => {
+  if (src?.includes('tesseract')) return { width: 1400, height: 1050 };
+  if (src?.includes('infinit')) return { width: 1536, height: 1024 };
+  return { width: 1920, height: 1080 };
+};
 ---
 
 <PageShell

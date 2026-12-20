@@ -23,10 +23,16 @@ const coverTitle = (title: string) => {
 const allProjects = [...featured, ...other];
 const pad = (value: number) => String(value).padStart(2, '0');
 
-const imageSize = (src?: string) =>
-  src?.includes('infinit')
-    ? { width: 1536, height: 1024 }
-    : { width: 1920, height: 1080 };
+const imageSize = (src?: string) => {
+  if (src?.includes('tesseract')) return { width: 1400, height: 1050 };
+  if (src?.includes('infinit')) return { width: 1536, height: 1024 };
+  return { width: 1920, height: 1080 };
+};
+
+const imageAlt = (project: (typeof allProjects)[number]) =>
+  project.image?.includes('tesseract')
+    ? 'Team Tesseract after winning the 1st Place Inspire Award at the 2026 Bedford qualifier'
+    : `${project.title} title plate`;
 ---
 
 <PageShell
@@ -81,7 +87,7 @@ const imageSize = (src?: string) =>
                 <div class="plate">
                   <img
                     src={project.image}
-                    alt={`${project.title} title plate`}
+                    alt={imageAlt(project)}
                     width={imageSize(project.image).width}
                     height={imageSize(project.image).height}
                     loading={index === 0 ? 'eager' : 'lazy'}
@@ -202,7 +208,7 @@ const imageSize = (src?: string) =>
               <figure class="row__thumb plate">
                 <img
                   src={project.image}
-                  alt={`${project.title} title plate`}
+                  alt={imageAlt(project)}
                   width={imageSize(project.image).width}
                   height={imageSize(project.image).height}
                   loading="lazy"
