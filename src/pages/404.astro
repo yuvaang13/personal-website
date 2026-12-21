@@ -3,6 +3,7 @@
 
 import PageShell from '@/layouts/PageShell.astro';
 import Arrow from '@/components/Arrow.astro';
+import FlapBoard from '@/components/FlapBoard.astro';
 import { navItems } from '@/data/profile';
 
 const notes: Record<string, string> = {
@@ -23,7 +24,9 @@ const notes: Record<string, string> = {
         <p class="mono">Page not found</p>
       </div>
 
-      <p class="notfound__code" aria-hidden="true">404</p>
+      <div class="notfound__code">
+        <FlapBoard text="404" />
+      </div>
 
       <div class="notfound__body">
         <h1 class="h1 notfound__title">Page not found</h1>
@@ -69,18 +72,15 @@ const notes: Record<string, string> = {
     justify-content: space-between;
     gap: 1.5rem;
     padding-top: 0.9rem;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
 
   .notfound__code {
+    /* Three cells as large as the page will carry — the board reports its own
+       error the way a departure board reports a cancelled service. */
+    --flap-w: clamp(4.25rem, 17vw, 13rem);
+    --flap-gap: clamp(0.3rem, 1vw, 0.85rem);
     margin: clamp(1.5rem, 4vw, 3rem) 0 0;
-    font-family: var(--font-display);
-    font-size: clamp(6rem, 24vw, 20rem);
-    line-height: 0.78;
-    letter-spacing: -0.05em;
-    color: transparent;
-    -webkit-text-stroke: 2px var(--rule-strong);
-    paint-order: stroke;
   }
 
   .notfound__body {
@@ -89,7 +89,7 @@ const notes: Record<string, string> = {
     gap: clamp(1.5rem, 5vw, 5rem);
     align-items: end;
     padding-top: 1.5rem;
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
 
   .notfound__title {
@@ -112,7 +112,7 @@ const notes: Record<string, string> = {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin-top: clamp(3rem, 6vw, 5rem);
-    border-top: 1px solid var(--ink);
+    border-top: 1px solid var(--rule);
   }
 
   .notfound__link {

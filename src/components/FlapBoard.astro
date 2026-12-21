@@ -1,0 +1,59 @@
+---
+// FlapBoard.astro — a line of copy set as split-flap tiles.
+//
+// Words are grouped so a line can only break between them, which lets the
+// board size itself to any viewport without scripting: tiles are a fixed
+// width, the row wraps, and each word travels with its trailing blank cell.
+//
+// The markup ships with the settled characters already in place, so the
+// headline is correct with JavaScript off and under reduced motion. The flip
+// only ever runs over that text; it never reveals it.
+
+interface Props {
+  text: string;
+  class?: string;
+  flip?: boolean;
+  /** Overrides the text read out to assistive technology. */
+  label?: string;
+}
+
+const { text, class: className = '', flip = true, label } = Astro.props;
+
+const words = text.trim().split(/\s+/);
+const accessible = label ?? text.trim();
+---
+
+<span
+  class:list={['board', className]}
+  data-flip={flip ? 'true' : undefined}
+  aria-hidden="true"
+>
+  {
+    words.map((word, wi) => (
+      <span class="board__word">
+        {word.split('').map((ch) => (
+          <span class="flap" data-final={ch}>
+            <span class="flap__leaf">
+              <span class="flap__glyph">{ch}</span>
+            </span>
+            <span class="flap__base">
+              <span class="flap__glyph">{ch}</span>
+            </span>
+          </span>
+        ))}
+        {wi < words.length - 1 && (
+          <span class="flap" data-final="">
+            <span class="flap__leaf">
+              <span class="flap__glyph"></span>
+            </span>
+            <span class="flap__base">
+              <span class="flap__glyph"></span>
+            </span>
+          </span>
+        )}
+      </span>
+    ))
+  }
+</span>
+
+<span class="sr-only">{accessible}</span>

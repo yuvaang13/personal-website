@@ -52,3 +52,7 @@ shots/
 .audit.mjs
 .verify-content.cjs
 .profile-tmp.mjs
+
+# Impeccable review captures (the packet lives in .impeccable/review, already ignored there)
+.review-shot.mjs
+.review-packet.mjs

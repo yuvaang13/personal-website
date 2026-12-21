@@ -28,8 +28,8 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#f4efe3" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
     <meta name="author" content="Yuvaan Gulati" />
     <meta name="robots" content="index, follow" />
     <title>{title}</title>
@@ -77,6 +77,104 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
+
+    <!--
+      The board settles itself. Inline and synchronous so the scramble is in
+      place before first paint — the reader never sees the headline arrive
+      already settled and then jump. With motion reduced, this never runs and
+      the markup's own characters stand.
+    -->
+    <script is:inline>
+      (function () {
+        var CHARSET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        var boards = document.querySelectorAll('[data-flip]');
+        if (!boards.length) return;
+
+        var rnd = function () {
+          return CHARSET.charAt(Math.floor(Math.random() * CHARSET.length));
+        };
+
+        Array.prototype.forEach.call(boards, function (board) {
+          var flaps = board.querySelectorAll('.flap');
+          var jobs = [];
+
+          Array.prototype.forEach.call(flaps, function (flap, i) {
+            var base = flap.querySelector('.flap__base .flap__glyph');
+            var leaf = flap.querySelector('.flap__leaf .flap__glyph');
+            var leafEl = flap.querySelector('.flap__leaf');
+            if (!base || !leaf || !leafEl) return;
+
+            var seed = rnd();
+            base.textContent = seed;
+            leaf.textContent = seed;
+
+            jobs.push({
+              base: base,
+              leaf: leaf,
+              leafEl: leafEl,
+              final: flap.getAttribute('data-final') || '',
+              cur: seed,
+              delay: i * 7,
+              steps: 4 + (i % 4),
+              step: -1,
+              last: 0,
+              settled: false,
+            });
+          });
+
+          if (!jobs.length) return;
+
+          var t0 = performance.now();
+
+          var frame = function (now) {
+            var alive = false;
+
+            for (var j = 0; j < jobs.length; j++) {
+              var job = jobs[j];
+              if (job.settled) continue;
+              if (now - t0 - job.delay < 0) {
+                alive = true;
+                continue;
+              }
+              alive = true;
+
+              if (job.step < 0) {
+                job.step = 0;
+                job.last = now;
+                continue;
+              }
+              if (now - job.last < 55) continue;
+
+              job.step++;
+              job.last = now;
+
+              if (job.step > job.steps) {
+                job.base.textContent = job.final;
+                job.leaf.textContent = job.final;
+                job.cur = job.final;
+                job.leafEl.classList.remove('is-falling');
+                job.settled = true;
+                continue;
+              }
+
+              var next = rnd();
+              job.leafEl.classList.remove('is-falling');
+              job.leaf.textContent = job.cur;
+              job.base.textContent = next;
+              job.cur = next;
+              void job.leafEl.offsetWidth;
+              job.leafEl.classList.add('is-falling');
+            }
+
+            if (alive) requestAnimationFrame(frame);
+          };
+
+          requestAnimationFrame(frame);
+        });
+      })();
+    </script>
 
     <script>
       const progress = document.getElementById('scroll-progress');

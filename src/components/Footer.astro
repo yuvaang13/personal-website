@@ -99,6 +99,7 @@ const connect = [
     background: var(--night);
     color: var(--night-text);
     overflow: hidden;
+    border-top: 1px solid var(--rule);
   }
 
   .foot__top {
@@ -107,7 +108,7 @@ const connect = [
     align-items: center;
     gap: 0.9rem 1.75rem;
     padding-block: 1.4rem;
-    border-bottom: 1px solid rgba(244, 239, 227, 0.16);
+    border-bottom: 1px solid var(--rule);
   }
 
   .foot__status {
@@ -190,7 +191,7 @@ const connect = [
   .foot__label {
     margin: 0 0 1rem;
     padding-bottom: 0.65rem;
-    border-bottom: 1px solid rgba(244, 239, 227, 0.16);
+    border-bottom: 1px solid var(--rule);
     color: var(--night-muted);
   }
 
@@ -206,7 +207,7 @@ const connect = [
     justify-content: space-between;
     gap: 1rem;
     padding: 0.55rem 0;
-    border-bottom: 1px solid rgba(244, 239, 227, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     color: var(--night-text);
     font-size: 0.88rem;
     text-decoration: none;
@@ -241,13 +242,13 @@ const connect = [
   .foot__signature {
     margin: 0;
     padding-top: 1rem;
-    border-top: 1px solid rgba(244, 239, 227, 0.16);
+    border-top: 1px solid var(--rule);
     font-family: var(--font-display);
-    font-size: clamp(3rem, 12.5vw, 11rem);
-    line-height: 0.82;
-    letter-spacing: -0.045em;
+    font-size: clamp(1.35rem, 6.4vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
     color: var(--night-text);
-    white-space: nowrap;
+    text-wrap: balance;
   }
 
   .foot__base {

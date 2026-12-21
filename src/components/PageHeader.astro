@@ -1,5 +1,11 @@
 ---
-// PageHeader.astro — the title plate that opens every inner page.
+// PageHeader.astro — the board that opens every inner page.
+//
+// The title is set as split-flap cells rather than as running type, so every
+// page opens the way the home page does. Its metadata sits beneath the board,
+// in the foot row, never above it: the heading carries itself.
+
+import FlapBoard from '@/components/FlapBoard.astro';
 
 interface Props {
   eyebrow: string;
@@ -14,19 +20,17 @@ const { eyebrow, title, body, class: className = '', number } = Astro.props;
 
 <section class:list={['page-head', className]} data-od-id="page-header">
   <div class="wrap">
-    <div class="page-head__rule">
-      <p class="mono">{number ? `Index / ${number}` : 'Index'}</p>
-      <p class="mono">{eyebrow}</p>
-    </div>
-
-    <h1 class="page-head__title">{title}</h1>
+    <h1 class="page-head__title">
+      <FlapBoard text={title} />
+    </h1>
 
     <div class="page-head__foot">
       <p class="page-head__body">{body}</p>
       <div class="page-head__meta">
+        <p class="mono">{number ? `Index / ${number}` : 'Index'}</p>
+        <p class="mono">{eyebrow}</p>
         <p class="mono">Yuvaan Gulati</p>
         <p class="mono">Greater Boston</p>
-        <p class="mono">Student developer</p>
       </div>
     </div>
   </div>
@@ -34,27 +38,13 @@ const { eyebrow, title, body, class: className = '', number } = Astro.props;
 
 <style>
   .page-head {
-    padding-top: calc(var(--nav-h) + clamp(2.5rem, 5vw, 4.5rem));
+    padding-top: calc(var(--nav-h) + clamp(2.25rem, 4.5vw, 4rem));
     padding-bottom: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .page-head__rule {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-top: 0.9rem;
-    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--rule);
   }
 
   .page-head__title {
-    margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
-    max-width: 16ch;
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3rem, 8.2vw, 7.5rem);
-    line-height: 0.88;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    margin: 0;
   }
 
   .page-head__foot {
