@@ -57,7 +57,7 @@ const imageSize = (src?: string) => {
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <div class="hero__housing">
+      <div class="board-housing">
         <h1 class="hero__title">
           <FlapBoard
             text="Student developer building AI tools, robotics systems, and STEM learning projects."
@@ -170,7 +170,7 @@ const imageSize = (src?: string) => {
                     decoding="async"
                   />
                 ) : (
-                  <div class="cover cover--cobalt work-card__cover">
+                  <div class="cover cover--inverted work-card__cover">
                     <div class="cover__top">
                       <span>Plate 03</span>
                       <span>Computer vision</span>
@@ -180,8 +180,6 @@ const imageSize = (src?: string) => {
                       <span>Health · Mobile ML</span>
                       <span>2026</span>
                     </div>
-                    <span class="cover__circle" aria-hidden="true"></span>
-                    <span class="cover__circle cover__circle--two" aria-hidden="true"></span>
                   </div>
                 )}
               </a>
@@ -338,11 +336,6 @@ const imageSize = (src?: string) => {
   <!-- 05 — Contact -->
   <section class="close" aria-labelledby="close-title">
     <div class="wrap">
-      <div class="close__rule">
-        <p class="mono">05 / Contact</p>
-        <p class="mono">Open to collaborations</p>
-      </div>
-
       <h2 id="close-title" class="close__title">
         Let’s build something <em>worth using.</em>
       </h2>
@@ -368,11 +361,6 @@ const imageSize = (src?: string) => {
   .hero {
     padding-top: calc(var(--nav-h) + clamp(1.5rem, 3vw, 2.5rem));
     padding-bottom: clamp(2rem, 3vw, 2.75rem);
-  }
-
-  .hero__housing {
-    border: 1px solid var(--flap-edge);
-    background: var(--paper);
   }
 
   .hero__title {
@@ -735,17 +723,6 @@ const imageSize = (src?: string) => {
   .close {
     border-top: 1px solid var(--ink);
     padding-block: clamp(3rem, 5vw, 4.5rem) clamp(3rem, 5vw, 4.5rem);
-  }
-
-  .close__rule {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-bottom: 2.5rem;
-  }
-
-  .close__rule p {
-    margin: 0;
   }
 
   .close__title {

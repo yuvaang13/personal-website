@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-22T03:22:47.900Z",
+        "reason": "Prose voice only: every tile, label and display line is Martian Mono (self-hosted). Inter never appears as display; the direction contract assigns it to body copy alone."
+      }
+    ]
+  }
+}

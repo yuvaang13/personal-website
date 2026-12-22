@@ -20,9 +20,11 @@ const { eyebrow, title, body, class: className = '', number } = Astro.props;
 
 <section class:list={['page-head', className]} data-od-id="page-header">
   <div class="wrap">
-    <h1 class="page-head__title">
-      <FlapBoard text={title} />
-    </h1>
+    <div class="board-housing">
+      <h1 class="page-head__title">
+        <FlapBoard text={title} class="board--inset" />
+      </h1>
+    </div>
 
     <div class="page-head__foot">
       <p class="page-head__body">{body}</p>

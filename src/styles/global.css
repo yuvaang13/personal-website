@@ -44,7 +44,6 @@
   /* Ground — the housing the flaps sit in */
   --paper: #000000;
   --paper-2: #0a0a0a;
-  --paper-3: #121212;
 
   /* Flaps */
   --flap: #161616;
@@ -59,16 +58,6 @@
 
   --rule: rgba(255, 255, 255, 0.17);
   --rule-strong: rgba(255, 255, 255, 0.36);
-
-  /* Achromatic accents: inversion carries every state */
-  --cobalt: #ffffff;
-  --cobalt-deep: #e5e5e5;
-  --vermilion: #d4d4d4;
-
-  --night: #0a0a0a;
-  --night-2: #121212;
-  --night-text: #ffffff;
-  --night-muted: #7e7e85;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
@@ -114,7 +103,7 @@ body {
 }
 
 ::selection {
-  background: var(--cobalt);
+  background: var(--flap-lit);
   color: var(--paper);
 }
 
@@ -187,21 +176,6 @@ button {
 
 .section {
   padding-block: clamp(4.5rem, 8vw, 8rem);
-}
-
-.section--tight {
-  padding-block: clamp(3rem, 5vw, 5rem);
-}
-
-.measure {
-  max-width: 68ch;
-}
-
-.with-shoulder {
-  display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 4.5rem);
-  align-items: start;
 }
 
 /* --------------------------------------------------------------------------
@@ -280,14 +254,6 @@ button {
   color: var(--muted);
 }
 
-.mono--ink {
-  color: var(--ink);
-}
-
-.num {
-  font-variant-numeric: tabular-nums;
-}
-
 /* On the board, emphasis is inversion — the system's only state colour. */
 .display em,
 .h1 em,
@@ -311,10 +277,6 @@ button {
 
 .rule {
   border-top: 1px solid var(--rule);
-}
-
-.rule-ink {
-  border-top: 1px solid var(--ink);
 }
 
 .sec-head {
@@ -395,18 +357,6 @@ button {
   border-color: var(--flap-lit);
 }
 
-.btn--light {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: var(--rule-strong);
-}
-
-.btn--light:hover {
-  background: var(--flap-lit);
-  color: var(--paper);
-  border-color: var(--flap-lit);
-}
-
 .btn--small {
   min-height: 2.5rem;
   padding: 0.55rem 0.9rem;
@@ -425,10 +375,6 @@ button {
 }
 
 .link:hover {
-  background-size: 100% 1px;
-}
-
-.link--static {
   background-size: 100% 1px;
 }
 
@@ -494,6 +440,13 @@ button {
    in a recess rather than touching the edge. */
 .board--inset {
   padding: clamp(0.55rem, 1.5vw, 1.35rem);
+}
+
+/* The frame itself — one class for every board on the site, so a headline
+   reads as the same physical object wherever it opens. */
+.board-housing {
+  border: 1px solid var(--flap-edge);
+  background: var(--paper);
 }
 
 .flap {
@@ -621,17 +574,6 @@ button {
   z-index: 1;
 }
 
-/* Lit: the destination or control that is currently active. */
-.cell--lit {
-  background: var(--flap-lit);
-  border-color: var(--flap-lit);
-  color: var(--paper);
-}
-
-.cell--lit::after {
-  background: rgba(0, 0, 0, 0.18);
-}
-
 /* --------------------------------------------------------------------------
    Plates: framed surfaces, monochrome only
    -------------------------------------------------------------------------- */
@@ -657,26 +599,6 @@ a.plate:hover img {
   filter: grayscale(1) contrast(1.04) brightness(1.12);
 }
 
-.plate__label {
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.55rem;
-  background: var(--paper);
-  border-right: 1px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
-  font-family: var(--font-mono);
-  font-size: 0.54rem;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
 .cover {
   position: relative;
   display: flex;
@@ -691,7 +613,7 @@ a.plate:hover img {
 }
 
 /* The lit flap: inversion, and the only "colour" the system owns. */
-.cover--cobalt {
+.cover--inverted {
   background: var(--flap-lit);
   color: var(--paper);
   border-color: var(--flap-lit);
@@ -701,16 +623,6 @@ a.plate:hover img {
   background: var(--paper);
   color: var(--ink);
   border-color: var(--rule-strong);
-}
-
-.cover--vermilion {
-  background: var(--vermilion);
-  color: var(--paper);
-}
-
-.cover--paper {
-  background: var(--paper-2);
-  color: var(--ink);
 }
 
 .cover__top,
@@ -736,80 +648,6 @@ a.plate:hover img {
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-wrap: balance;
-}
-
-/* --------------------------------------------------------------------------
-   Shoulder index
-   -------------------------------------------------------------------------- */
-
-.shoulder {
-  position: sticky;
-  top: calc(var(--nav-h) + 2rem);
-  align-self: start;
-}
-
-.shoulder__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.1rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.shoulder__list {
-  margin-top: 1.4rem;
-  border-top: 1px solid var(--rule);
-}
-
-.shoulder__link {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-  padding: 0.65rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  line-height: 1.4;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 180ms ease;
-}
-
-.shoulder__link:hover,
-.shoulder__link[aria-current='true'] {
-  color: var(--ink);
-}
-
-.shoulder__num {
-  display: inline-grid;
-  place-items: center;
-  min-width: 1.35rem;
-  height: 1.15rem;
-  border: 1px solid var(--rule);
-  font-size: 0.5rem;
-}
-
-.shoulder__link[aria-current='true'] .shoulder__num {
-  background: var(--flap-lit);
-  border-color: var(--flap-lit);
-  color: var(--paper);
-}
-
-.shoulder__back {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.shoulder__back:hover {
-  color: var(--ink);
 }
 
 /* --------------------------------------------------------------------------
@@ -878,55 +716,6 @@ a.plate:hover img {
   border-color: var(--flap-lit);
 }
 
-/* --------------------------------------------------------------------------
-   Authored motion: a page rising into place, never a fade
-   -------------------------------------------------------------------------- */
-
-@keyframes line-rise {
-  from {
-    transform: translateY(112%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes settle {
-  from {
-    transform: translateY(16px);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.enter-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-}
-
-.enter-line > span {
-  display: block;
-  animation: line-rise 1s var(--ease-out) both;
-  animation-delay: var(--d, 0s);
-}
-
-.enter {
-  animation: settle 900ms var(--ease-out) both;
-  animation-delay: var(--d, 0s);
-}
-
-@media (max-width: 1023px) {
-  .with-shoulder {
-    grid-template-columns: 1fr;
-  }
-
-  .shoulder {
-    display: none;
-  }
-}
-
 @media (max-width: 720px) {
   .sec-head {
     grid-template-columns: 1fr;
@@ -958,12 +747,6 @@ a.plate:hover img {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .enter-line > span,
-  .enter {
-    animation: none !important;
-    transform: none !important;
   }
 
   .flap__leaf.is-falling {

@@ -99,7 +99,7 @@ const imageAlt = (project: (typeof allProjects)[number]) =>
                   class:list={[
                     'cover',
                     'entry__cover',
-                    project.title === 'ClearEye' ? 'cover--cobalt' : 'cover--ink',
+                    project.title === 'ClearEye' ? 'cover--inverted' : 'cover--ink',
                   ]}
                 >
                   <div class="cover__top">
@@ -111,8 +111,6 @@ const imageAlt = (project: (typeof allProjects)[number]) =>
                     <span>{project.status}</span>
                     <span>2026</span>
                   </div>
-                  <span class="cover__circle" aria-hidden="true"></span>
-                  <span class="cover__circle cover__circle--two" aria-hidden="true"></span>
                 </div>
               )}
             </div>

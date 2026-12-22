@@ -96,8 +96,8 @@ const connect = [
   .foot {
     position: relative;
     z-index: 10;
-    background: var(--night);
-    color: var(--night-text);
+    background: var(--paper-2);
+    color: var(--ink);
     overflow: hidden;
     border-top: 1px solid var(--rule);
   }
@@ -127,7 +127,7 @@ const connect = [
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background: var(--night-text);
+    background: var(--ink);
   }
 
   .foot__status-note {
@@ -136,7 +136,7 @@ const connect = [
     font-size: 0.6rem;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--night-muted);
+    color: var(--muted);
   }
 
   .foot__cta {
@@ -146,8 +146,8 @@ const connect = [
     margin-left: auto;
     min-height: 2.6rem;
     padding: 0.55rem 0.95rem;
-    border: 1px solid var(--night-text);
-    color: var(--night-text);
+    border: 1px solid var(--ink);
+    color: var(--ink);
     font-size: 0.8rem;
     font-weight: 500;
     text-decoration: none;
@@ -155,8 +155,8 @@ const connect = [
   }
 
   .foot__cta:hover {
-    background: var(--night-text);
-    color: var(--night);
+    background: var(--ink);
+    color: var(--paper-2);
   }
 
   .foot__cta :global(svg) {
@@ -179,20 +179,20 @@ const connect = [
     max-width: 34ch;
     font-size: 1rem;
     line-height: 1.65;
-    color: var(--night-text);
+    color: var(--ink);
     text-wrap: pretty;
   }
 
   .foot__loc {
     margin-top: 1.6rem;
-    color: var(--night-muted);
+    color: var(--muted);
   }
 
   .foot__label {
     margin: 0 0 1rem;
     padding-bottom: 0.65rem;
     border-bottom: 1px solid var(--rule);
-    color: var(--night-muted);
+    color: var(--muted);
   }
 
   .foot__list {
@@ -208,7 +208,7 @@ const connect = [
     gap: 1rem;
     padding: 0.55rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--night-text);
+    color: var(--ink);
     font-size: 0.88rem;
     text-decoration: none;
     transition: color 180ms ease, padding-left 180ms ease;
@@ -216,18 +216,18 @@ const connect = [
 
   a.foot__link:hover {
     padding-left: 0.35rem;
-    color: var(--night-muted);
+    color: var(--muted);
   }
 
   .foot__link .mono {
-    color: var(--night-muted);
+    color: var(--muted);
     font-size: 0.52rem;
   }
 
   .foot__link :global(svg) {
     width: 0.85rem;
     height: 0.85rem;
-    color: var(--night-muted);
+    color: var(--muted);
     transition: transform 200ms ease;
   }
 
@@ -247,7 +247,7 @@ const connect = [
     font-size: clamp(1.35rem, 6.4vw, 5.5rem);
     line-height: 1.05;
     letter-spacing: -0.04em;
-    color: var(--night-text);
+    color: var(--ink);
     text-wrap: balance;
   }
 
@@ -257,7 +257,7 @@ const connect = [
     justify-content: space-between;
     gap: 0.5rem 2rem;
     padding-block: 1.5rem 1.75rem;
-    color: var(--night-muted);
+    color: var(--muted);
     font-size: 0.72rem;
   }
 
@@ -266,7 +266,7 @@ const connect = [
   }
 
   .foot :global(:focus-visible) {
-    outline-color: var(--night-text);
+    outline-color: var(--ink);
   }
 
   @media (max-width: 900px) {

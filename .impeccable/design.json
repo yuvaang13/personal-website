@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T12:00:00Z",
+  "title": "Design System: Yuvaan Gulati Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Housing Black",
+        "canonical": "#000000",
+        "tonalRamp": ["#000000", "#141414", "#282828", "#404040", "#5e5e5e", "#878787", "#bcbcbc", "#f2f2f2"]
+      },
+      "ground-raised": {
+        "role": "neutral",
+        "displayName": "Raised Black",
+        "canonical": "#0a0a0a",
+        "tonalRamp": ["#0a0a0a", "#161616", "#282828", "#404040", "#5e5e5e", "#878787", "#bcbcbc", "#f2f2f2"]
+      },
+      "flap": {
+        "role": "neutral",
+        "displayName": "Flap Grey",
+        "canonical": "#161616",
+        "tonalRamp": ["#161616", "#232323", "#333333", "#474747", "#5f5f5f", "#828282", "#b3b3b3", "#ededed"]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Board White",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#0f0f0f", "#2b2b2b", "#4a4a4a", "#6d6d6d", "#949494", "#bcbcbc", "#e0e0e0", "#ffffff"]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Body Grey",
+        "canonical": "#b8b8bd",
+        "tonalRamp": ["#2a2a2b", "#434345", "#5c5c5f", "#75757a", "#8e8e93", "#a7a7ab", "#b8b8bd", "#e9e9eb"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Grey",
+        "canonical": "#7e7e85",
+        "tonalRamp": ["#232325", "#3a3a3d", "#525256", "#68686d", "#7e7e85", "#9a9aa1", "#b9b9bf", "#e2e2e6"]
+      },
+      "flap-edge": {
+        "role": "neutral",
+        "displayName": "Tile Edge",
+        "canonical": "rgba(255, 255, 255, 0.13)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.05)",
+          "rgba(255, 255, 255, 0.08)",
+          "rgba(255, 255, 255, 0.11)",
+          "rgba(255, 255, 255, 0.13)",
+          "rgba(255, 255, 255, 0.18)",
+          "rgba(255, 255, 255, 0.24)",
+          "rgba(255, 255, 255, 0.3)",
+          "rgba(255, 255, 255, 0.4)"
+        ]
+      },
+      "flap-seam": {
+        "role": "neutral",
+        "displayName": "Flap Seam",
+        "canonical": "rgba(0, 0, 0, 0.7)",
+        "tonalRamp": [
+          "rgba(0, 0, 0, 0.35)",
+          "rgba(0, 0, 0, 0.45)",
+          "rgba(0, 0, 0, 0.55)",
+          "rgba(0, 0, 0, 0.62)",
+          "rgba(0, 0, 0, 0.7)",
+          "rgba(0, 0, 0, 0.78)",
+          "rgba(0, 0, 0, 0.86)",
+          "rgba(0, 0, 0, 0.94)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Standard Hairline",
+        "canonical": "rgba(255, 255, 255, 0.17)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.06)",
+          "rgba(255, 255, 255, 0.1)",
+          "rgba(255, 255, 255, 0.13)",
+          "rgba(255, 255, 255, 0.17)",
+          "rgba(255, 255, 255, 0.21)",
+          "rgba(255, 255, 255, 0.26)",
+          "rgba(255, 255, 255, 0.3)",
+          "rgba(255, 255, 255, 0.4)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(255, 255, 255, 0.36)",
+        "tonalRamp": [
+          "rgba(255, 255, 255, 0.14)",
+          "rgba(255, 255, 255, 0.2)",
+          "rgba(255, 255, 255, 0.26)",
+          "rgba(255, 255, 255, 0.31)",
+          "rgba(255, 255, 255, 0.36)",
+          "rgba(255, 255, 255, 0.43)",
+          "rgba(255, 255, 255, 0.49)",
+          "rgba(255, 255, 255, 0.58)"
+        ]
+      },
+      "scroll-thumb": {
+        "role": "neutral",
+        "displayName": "Scroll Thumb",
+        "canonical": "#3f3f46",
+        "tonalRamp": ["#27272a", "#3f3f46", "#52525b", "#6b6b73", "#8b8b93", "#a1a1aa", "#c8c8cf", "#f4f4f5"]
+      },
+      "scroll-thumb-hover": {
+        "role": "neutral",
+        "displayName": "Scroll Thumb Hover",
+        "canonical": "#71717a",
+        "tonalRamp": ["#27272a", "#3f3f46", "#52525b", "#71717a", "#8b8b93", "#a1a1aa", "#d4d4d8", "#f4f4f5"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page-opening board headlines, footer signature, closing mail line. Rendered as flap tiles where it opens a page." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles and card-group titles." },
+      "title": { "displayName": "Title", "purpose": "Project and card titles." },
+      "tile": { "displayName": "Tile Glyph", "purpose": "The character inside a flap; sized off the tile width, not the type scale." },
+      "body": { "displayName": "Body", "purpose": "All running prose, capped at 68ch." },
+      "lead": { "displayName": "Lead", "purpose": "Hero and section intro paragraphs, capped near 56ch." },
+      "label": { "displayName": "Label", "purpose": "Board small print: metadata, section-head footnotes, nav links, tags, dossier terms." },
+      "control": { "displayName": "Control", "purpose": "Button text." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Default easing for authored entrances, underline draws, and plate image transitions." },
+      { "name": "flap-fall", "value": "50ms cubic-bezier(0.45, 0, 1, 1)", "purpose": "One leaf of a flap falling per flip step; steep ease, no bounce." },
+      { "name": "flip-step", "value": "55ms", "purpose": "Interval between scramble steps for a single tile." },
+      { "name": "flip-stagger", "value": "7ms per tile", "purpose": "Delay added per tile index, so the board settles left to right, then top to bottom." },
+      { "name": "flip-gate", "value": "prefers-reduced-motion: reduce", "purpose": "The pre-paint flip script returns early; settled markup characters stand unchanged." },
+      { "name": "settle", "value": "900ms", "purpose": "Section settle entrance (ships unused by current pages; the flip is the authored moment)." },
+      { "name": "state-transition", "value": "180ms-220ms ease", "purpose": "Hover and state changes on controls, links, and nav destinations." },
+      { "name": "plate-hover", "value": "800ms cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Image scale and brightness lift on plate hover." }
+    ],
+    "breakpoints": [
+      { "name": "footer-2col", "value": "900px" },
+      { "name": "desktop", "value": "1024px" },
+      { "name": "work-grid", "value": "860px" },
+      { "name": "meta-stack", "value": "720px" },
+      { "name": "footer-1col", "value": "640px" },
+      { "name": "hero-tight", "value": "560px" },
+      { "name": "brand-sub-hide", "value": "420px" },
+      { "name": "short-laptop", "value": "max-height: 820px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Split-Flap Headline",
+      "kind": "custom",
+      "refersTo": "flap-tile",
+      "description": "A line of copy set as square flap tiles inside the shared board frame; the site's signature object.",
+      "html": "<div class=\"ds-board-housing\"><span class=\"ds-board\"><span class=\"ds-flap\">B</span><span class=\"ds-flap\">O</span><span class=\"ds-flap\">A</span><span class=\"ds-flap\">R</span><span class=\"ds-flap\"></span><span class=\"ds-flap\">D</span></span></div>",
+      "css": ".ds-board-housing { border: 1px solid rgba(255,255,255,0.13); background: #000000; padding: clamp(0.55rem, 1.5vw, 1.35rem); } .ds-board { display: inline-flex; gap: clamp(0.16rem, 0.5vw, 0.34rem); font-size: 0; } .ds-flap { position: relative; display: inline-grid; place-items: center; width: clamp(1.18rem, 5vw, 3rem); aspect-ratio: 1 / 1; background: #161616; border: 1px solid rgba(255,255,255,0.13); font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-weight: 500; font-size: calc(clamp(1.18rem, 5vw, 3rem) * 0.68); line-height: 1; color: #ffffff; text-transform: uppercase; white-space: pre; } .ds-flap::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.7); pointer-events: none; } .ds-flap::before { content: ''; position: absolute; inset: 0 0 50% 0; background: linear-gradient(180deg, rgba(255,255,255,0.026) 0%, rgba(255,255,255,0.004) 100%); pointer-events: none; }"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The inverted flap: white ground, black type, uppercase mono. Hover flips it back to black.",
+      "html": "<button class=\"ds-btn-primary\">VIEW PROJECTS</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.85rem 1.35rem; border: 1px solid #ffffff; background: #ffffff; color: #000000; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 220ms ease, color 220ms ease, transform 160ms ease; } .ds-btn-primary:hover { background: #000000; color: #ffffff; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "The secondary action: no fill, strong hairline; hover inverts it to the lit state.",
+      "html": "<button class=\"ds-btn-ghost\">EMAIL</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.85rem 1.35rem; border: 1px solid rgba(255,255,255,0.36); background: transparent; color: #ffffff; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.7rem; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease; } .ds-btn-ghost:hover { background: #ffffff; color: #000000; border-color: #ffffff; } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Nav Destination Link",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Numbered uppercase mono destination in the fixed header; the destination in view is the lit cell.",
+      "html": "<a class=\"ds-nav-link\" href=\"/projects\"><span class=\"ds-nav-num\">02</span><span>Projects</span></a>",
+      "css": ".ds-nav-link { display: inline-flex; align-items: baseline; gap: 0.38rem; padding: 0.42rem 0.6rem; border: 1px solid transparent; color: #7e7e85; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.6rem; letter-spacing: 0.07em; text-transform: uppercase; text-decoration: none; transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; } .ds-nav-num { font-size: 0.5rem; color: #7e7e85; transition: color 180ms ease; } .ds-nav-link:hover { color: #ffffff; border-color: rgba(255,255,255,0.17); } .ds-nav-link:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; } .ds-nav-link.is-active { background: #ffffff; border-color: #ffffff; color: #000000; } .ds-nav-link.is-active .ds-nav-num { color: #000000; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Static metadata chip: hairline border, no fill, uppercase mono. Never a control.",
+      "html": "<span class=\"ds-tag\">PYTHON</span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; border: 1px solid rgba(255,255,255,0.17); padding: 0.34rem 0.5rem; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.56rem; line-height: 1; letter-spacing: 0.07em; text-transform: uppercase; color: #b8b8bd; white-space: nowrap; }"
+    },
+    {
+      "name": "Section Head",
+      "kind": "custom",
+      "refersTo": "section-head",
+      "description": "Full-width white hairline with the section title attached beneath it and right-aligned mono metadata opposite.",
+      "html": "<div class=\"ds-sec-head\"><h2 class=\"ds-sec-head__title\">Selected work</h2><p class=\"ds-sec-head__meta\">01 / Plates<br>Four projects, 2026</p></div>",
+      "css": ".ds-sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; padding-top: 1rem; border-top: 1px solid #ffffff; margin-bottom: clamp(2rem, 4vw, 3.75rem); } .ds-sec-head__title { margin: 0; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 3.1rem); line-height: 1.06; letter-spacing: -0.03em; color: #ffffff; } .ds-sec-head__meta { max-width: 24rem; margin: 0; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.6rem; line-height: 1.7; letter-spacing: 0.07em; text-transform: uppercase; color: #7e7e85; text-align: right; } @media (max-width: 720px) { .ds-sec-head { grid-template-columns: 1fr; gap: 0.75rem; } .ds-sec-head__meta { text-align: left; } }"
+    },
+    {
+      "name": "Lit Cover",
+      "kind": "card",
+      "refersTo": "cover-lit",
+      "description": "Typographic stand-in for a project image plate: inverted cover variant with display title between two rows of micro-caps.",
+      "html": "<a class=\"ds-cover ds-cover--lit\" href=\"/projects\"><span class=\"ds-cover__meta\"><span>Plate 03</span><span>Computer vision</span></span><span class=\"ds-cover__title\">ClearEye</span><span class=\"ds-cover__meta\"><span>Health · Mobile ML</span><span>2026</span></span></a>",
+      "css": ".ds-cover { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; aspect-ratio: 16 / 10; padding: clamp(1.1rem, 2.4vw, 2rem); overflow: hidden; background: #000000; color: #ffffff; border: 1px solid rgba(255,255,255,0.36); text-decoration: none; } .ds-cover--lit { background: #ffffff; color: #000000; border-color: #ffffff; } .ds-cover__meta { display: flex; justify-content: space-between; gap: 1rem; font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: 0.56rem; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; } .ds-cover__title { font-family: 'Martian Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; } .ds-cover:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Departure Board",
+    "overview": "The site is a working departure board. Evidence — projects, placements, teaching, published work — flips into place the way a Solari board updates: character by character, left to right, top to bottom, until the line settles. The reader arrives while the board is mid-update and watches the headline land. That is the memorable moment, and everything else in the system exists to keep it credible: a pure black housing, tiles one step off it with a hairline edge and a seam across their middle, white characters, and grey secondary type.\n\nDensity is technical, not editorial. Every tile, label, and display line is set in one self-hosted monospace voice; prose runs in a second self-hosted face that never appears as display. Nothing on the page is coloured. Emphasis is inversion — white ground, black type — and it is spent only on what is currently active: the destination in view, the lit control, the emphasised phrase in a display line. Depth comes from hairlines and one-step tonal shifts, never from shadow.\n\nConfirmed visual rejections: the warm-paper editorial monograph and its cream/serif/ink default; any hue at all as accent, state, or decoration; gradient or weight tricks standing in for emphasis where inversion belongs; Inter (or a system face) used as display; and text that animates into existence rather than shipping settled and being flipped over.",
+    "keyCharacteristics": [
+      "Pure black ground; flap tiles one step off it with a hairline edge and a seam across their middle; white characters.",
+      "Martian Mono carries every tile, label and display line; Inter carries prose only, never display.",
+      "Inversion (white ground, black type) is the only state colour the system owns.",
+      "Zero corner radius on every surface; the only curves are status dots.",
+      "Depth is drawn with 1px hairlines and one-step tonal shifts — no box-shadow anywhere.",
+      "Settled characters ship in the markup; an inline pre-paint script flips them to settle, and never runs under reduced motion.",
+      "Every image is greyscaled to hold the achromatic rule."
+    ],
+    "rules": [
+      { "name": "The Inversion Rule", "body": "Inversion — white ground, black type — is the only state colour the system owns, and it is spent only on what is active right now: the destination in view, the lit control, the emphasised phrase. If a surface wants to be noticed, it inverts; it never turns a colour.", "section": "colors" },
+      { "name": "The No-Hue Rule", "body": "No hue appears anywhere on the site, including in photography: every image ships greyscaled with a slight contrast lift. Selection, caret, focus ring, and scrollbar are themed from the same black-white-grey palette rather than left to the browser.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Martian Mono carries every tile, label, and display line; Inter carries prose only and never appears as display. A heading set in Inter, or a paragraph of body copy set in Martian Mono, breaks the system.", "section": "typography" },
+      { "name": "The Tile-Glyph Rule", "body": "A character inside a flap is sized off the tile (68% of its width), not off the type scale. Headline size on the board is a decision about how many cells a line needs, not about a font size.", "section": "typography" },
+      { "name": "The Word-Group Rule", "body": "On the board, a word and its trailing blank cell travel together as one inline group, so lines break on words with no scripting: tiles are a fixed width, the row wraps, the frame sizes itself. Audit test — the longest single word group in any page title (13 cells) must fit a 320px viewport at the clamp minimum.", "section": "layout" },
+      { "name": "The Hairline Rule", "body": "Depth is declared once, as a border. Every framed object gets exactly one 1px edge at the strength its material earns; nothing sits under a shadow, and no surface carries both a border and a lift.", "section": "elevation" },
+      { "name": "The Square Rule", "body": "Corners stay square (0px) everywhere. If an element seems to need a radius to read as interactive, it should invert instead.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** use inversion (Board White ground, Housing Black type) for every active or emphasised state — active nav cell, lit navigation number, primary button, emphasised phrase in a display line.",
+      "**Do** set every heading, tile, label, and button in Martian Mono, and every paragraph in Inter at 1rem / 1.7 with measure held at 68ch or under.",
+      "**Do** keep tiles square with a 1px edge and a seam across the middle, and size their glyphs off the tile width.",
+      "**Do** ship settled characters in the markup and flip over them; run the flip left to right, top to bottom, and skip it entirely under `prefers-reduced-motion`.",
+      "**Do** draw depth with a single 1px border (edge / rule / strong rule) and one-step tonal shifts between the near-black surfaces.",
+      "**Do** theme browser surfaces from the palette — selection, caret, focus ring (2px white, 3px offset), and the scrollbar — and greyscale every image.",
+      "**Do** keep page metadata in the foot row beneath the board heading, aligned right, collapsing left below 720px."
+    ],
+    "donts": [
+      "**Don't** introduce any hue — no accent colour for links, tags, statuses, or decoration; if something must stand out, invert it.",
+      "**Don't** set display type in Inter or in a system face, or set running prose in Martian Mono.",
+      "**Don't** add box-shadow, rounded corners, or a bar down one side of a surface; a border is the whole depth vocabulary.",
+      "**Don't** animate text into existence — the flip scrambles characters that are already rendered, and reduced-motion readers get the settled line with no script at all.",
+      "**Don't** use Unicode glyphs or emoji as icons; icons are authored SVG on one consistent stroke and weight.",
+      "**Don't** put an eyebrow or kicker above a board heading; the heading carries itself and the metadata goes beneath it.",
+      "**Don't** use gradient text or weight-only emphasis where inversion is the established device."
+    ]
+  }
+}
