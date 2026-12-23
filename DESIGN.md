@@ -69,8 +69,10 @@ spacing:
   section-tight: "clamp(3rem, 5vw, 5rem)"
   board-inset: "clamp(0.55rem, 1.5vw, 1.35rem)"
   flap-w: "clamp(1.18rem, 5vw, 3rem)"
+  flap-w-short: "clamp(1.18rem, min(5vw, 7vh), 3rem)"
   flap-gap: "clamp(0.16rem, 0.5vw, 0.34rem)"
   nav-height: "4.5rem"
+  nav-offset: "calc(4.5rem + env(safe-area-inset-top, 0px))"
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
@@ -185,7 +187,9 @@ The home hero is a two-column band — reading column for lead and actions, fact
 
 The fixed header (height nav-height) hides its desktop destinations, status, and contact control below 1024px in favour of a full-screen numbered menu with focus trap and Escape. Footer columns go 3 → 2 at 900px → 1 at 640px. A short-screen query (max-height 820px) tightens the hero so the board still owns the fold on laptops.
 
-Spacing rhythm: tight groups inside a block, generous separation between blocks, and a full hairline — usually with the section title attached beneath it — marking every boundary. The board's own metrics are fluid (tile width clamp(1.18rem, 5vw, 3rem); gap clamp(0.16rem, 0.5vw, 0.34rem)).
+The page is built to bleed: `viewport-fit=cover` lets the black ground run to the edge of a notched phone, so every fixed or full-bleed edge pays the display cutout back rather than letting content slide under it. Four inset tokens (`--safe-top/right/bottom/left`, all `env(safe-area-inset-…, 0px)`) are spent on the header's padding, the reading gutter (`.wrap`), the scroll-progress bar, the back-to-top control, the skip link, the footer's base row, and the menu's bottom; content offsets are measured from `--nav-offset` (nav-height + top inset) so nothing ever starts above the status bar. On a coarse pointer, links that read as a line of type get the height back as padding — `.arrow-link` to 45px, `.close__mail` to 46px — so no target on the site falls under the 24px floor, and the tap highlight is a white flash rather than the browser's blue. Sideways (max-height 500px, landscape) the tile width answers to `min(5vw, 7vh)` so a 390px-tall screen holds the whole headline, and the menu's six destinations plus its foot fit without a second scroll inside the menu.
+
+Spacing rhythm: tight groups inside a block, generous separation between blocks, and a full hairline — usually with the section title attached beneath it — marking every boundary. The board's own metrics are fluid (tile width clamp(1.18rem, 5vw, 3rem), or clamp(1.18rem, min(5vw, 7vh), 3rem) on a short landscape screen; gap clamp(0.16rem, 0.5vw, 0.34rem)).
 
 ### Named Rules
 
@@ -222,7 +226,6 @@ The system's defining object: a line of copy set as flap tiles inside a shared f
 - **Shape:** square (0px), 1px border, min-height 3.25rem (2.5rem small), padding 0.85rem 1.35rem, control type.
 - **Primary:** Board White ground, Housing Black type — the inverted flap. Hover inverts back to black ground / white type; active nudges down 1px; the arrow glyph slides 3px up-right on hover.
 - **Ghost:** transparent ground, Board White type, Rule-White-36% border; hover inverts to Board White ground with black type.
-- **Light variant:** Housing Black ground on light cover surfaces; ships unused by current pages.
 - **Focus:** global 2px Board White outline, 3px offset.
 
 ### Navigation
@@ -235,7 +238,7 @@ Hairline-bordered chips, no fill, Body Grey uppercase mono at 0.56rem, tight pad
 
 ### Plates & Covers
 
-Image plates are framed surfaces: strong hairline border, Raised Black ground, image greyscale-locked, cover-cropped, scaling 1.025 with a slight brightness lift on hover over an 800ms expo ease. A corner label plate (mono micro-caps, black ground, two hairlines) sits at the top-left of a plate. When a project has no image, a typographic cover fills the same frame: 16/10, display title centred between two rows of micro-caps at 70% opacity, in one of the cover variants — inverted (Board White ground), ink (black ground, strong hairline), or light grey (ships unused).
+Image plates are framed surfaces: strong hairline border, Raised Black ground, image greyscale-locked, cover-cropped, scaling 1.025 with a slight brightness lift on hover over an 800ms expo ease. A corner label plate (mono micro-caps, black ground, two hairlines) sits at the top-left of a plate. When a project has no image, a typographic cover fills the same frame: 16/10, display title centred between two rows of micro-caps at 70% opacity, in one of the cover variants — inverted (Board White ground) or ink (black ground, strong hairline).
 
 ### Section Heads & Facts Dossier
 
@@ -256,6 +259,8 @@ Raised Black field under a standard hairline: a status row (round dot, emphasise
 - **Do** draw depth with a single 1px border (edge / rule / strong rule) and one-step tonal shifts between the near-black surfaces.
 - **Do** theme browser surfaces from the palette — selection, caret, focus ring (2px white, 3px offset), and the scrollbar — and greyscale every image.
 - **Do** keep page metadata in the foot row beneath the board heading, aligned right, collapsing left below 720px.
+- **Do** inset every fixed and full-bleed edge by the display cutout (`--safe-*`) and measure content offsets from `--nav-offset`, so nothing begins above the status bar on a notched phone.
+- **Do** give a coarse pointer at least 24px on every target; a link that reads as a line of type earns that height as padding, on touch only, leaving the desktop measure untouched.
 
 ### Don't:
 

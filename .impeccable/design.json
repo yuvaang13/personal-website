@@ -130,7 +130,6 @@
       { "name": "flip-step", "value": "55ms", "purpose": "Interval between scramble steps for a single tile." },
       { "name": "flip-stagger", "value": "7ms per tile", "purpose": "Delay added per tile index, so the board settles left to right, then top to bottom." },
       { "name": "flip-gate", "value": "prefers-reduced-motion: reduce", "purpose": "The pre-paint flip script returns early; settled markup characters stand unchanged." },
-      { "name": "settle", "value": "900ms", "purpose": "Section settle entrance (ships unused by current pages; the flip is the authored moment)." },
       { "name": "state-transition", "value": "180ms-220ms ease", "purpose": "Hover and state changes on controls, links, and nav destinations." },
       { "name": "plate-hover", "value": "800ms cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Image scale and brightness lift on plate hover." }
     ],
@@ -142,7 +141,9 @@
       { "name": "footer-1col", "value": "640px" },
       { "name": "hero-tight", "value": "560px" },
       { "name": "brand-sub-hide", "value": "420px" },
-      { "name": "short-laptop", "value": "max-height: 820px" }
+      { "name": "short-laptop", "value": "max-height: 820px" },
+      { "name": "short-landscape", "value": "pointer: coarse + max-height: 700px + landscape (tile width answers to min(5vw, 7vh))" },
+      { "name": "menu-landscape", "value": "max-height: 500px + landscape (menu fits six destinations and its foot)" }
     ]
   },
   "components": [

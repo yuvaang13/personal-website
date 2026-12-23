@@ -89,6 +89,9 @@ const desktopNav = navItems.filter((item) =>
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 50;
+    /* The header's ground bleeds to the edge of the display; its contents
+       start below the status bar. */
+    padding-top: var(--safe-top);
     background: color-mix(in srgb, var(--paper) 88%, transparent);
     border-bottom: 1px solid var(--rule);
     backdrop-filter: blur(12px);
@@ -254,14 +257,15 @@ const desktopNav = navItems.filter((item) =>
 
   .mobile-menu {
     position: fixed;
-    inset: var(--nav-h) 0 0 0;
+    inset: var(--nav-offset) 0 0 0;
     z-index: 49;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
     background: var(--paper);
     border-top: 1px solid var(--rule);
-    padding: 1.5rem 0 2rem;
+    padding: 1.5rem 0 calc(2rem + var(--safe-bottom));
+    overscroll-behavior: contain;
   }
 
   .mobile-menu[hidden] {
@@ -323,6 +327,26 @@ const desktopNav = navItems.filter((item) =>
     gap: 1rem;
     margin-top: auto;
     padding-top: 1.5rem;
+  }
+
+  /* Sideways, six destinations and the foot have to fit a 390px-tall screen —
+     less the status bar of a notched phone — without a second scroll inside
+     the menu itself. The bottom inset is not repeated here: the foot is
+     static type, the indicator bar sits below it, and there is no room left
+     to spend on padding. */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .mobile-menu {
+      padding-block: 0.5rem 0.75rem;
+    }
+
+    .mobile-menu__link {
+      padding-block: 0.4rem;
+      font-size: clamp(1rem, 4.2vh, 1.5rem);
+    }
+
+    .mobile-menu__foot {
+      padding-top: 0.75rem;
+    }
   }
 
   @media (max-width: 1023px) {

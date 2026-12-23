@@ -67,12 +67,32 @@
     monospace;
 
   --nav-h: 4.5rem;
+
+  /* The display cutout. viewport-fit=cover lets the page bleed to the edge of
+     a notched phone, so every fixed or full-bleed edge pays these back rather
+     than letting content slide under the status bar or the home indicator. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --nav-offset: calc(var(--nav-h) + var(--safe-top));
+
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
 
   /* The board's own metrics. The minimum is set by the longest single word
      group in any page title (13 cells) fitting a 320px viewport. */
   --flap-w: clamp(1.18rem, 5vw, 3rem);
   --flap-gap: clamp(0.16rem, 0.5vw, 0.34rem);
+}
+
+/* A phone on its side has 390px of height and 844px of width, so 5vw buys
+   tiles the headline cannot fit on one screen. Answer to the short edge as
+   well — only when the viewport is wider than it is tall, so a portrait
+   phone and every desktop window keep the token above unchanged. */
+@media (pointer: coarse) and (max-height: 700px) and (orientation: landscape) {
+  :root {
+    --flap-w: clamp(1.18rem, min(5vw, 7vh), 3rem);
+  }
 }
 
 *,
@@ -88,7 +108,9 @@ html {
 }
 
 body {
+  /* dvh so a short page still reaches under the mobile browser chrome. */
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -105,6 +127,12 @@ body {
 ::selection {
   background: var(--flap-lit);
   color: var(--paper);
+}
+
+/* Touch feedback: a cell lighting up, not the browser's blue flash. */
+a,
+button {
+  -webkit-tap-highlight-color: rgba(255, 255, 255, 0.16);
 }
 
 :focus-visible {
@@ -171,7 +199,9 @@ button {
   width: 100%;
   max-width: 1440px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+  /* The page bleeds to the display edge; the reading column does not. */
+  padding-inline: calc(clamp(1.25rem, 4vw, 3.5rem) + var(--safe-left))
+    calc(clamp(1.25rem, 4vw, 3.5rem) + var(--safe-right));
 }
 
 .section {
@@ -399,6 +429,15 @@ button {
 
 .arrow-link:hover svg {
   transform: translate(3px, -3px);
+}
+
+/* The link reads as a line of type, so its box is only as tall as the type.
+   On a finger it needs the rest of the target back — coarse pointers only,
+   where nothing is measured against a mouse. */
+@media (pointer: coarse) {
+  .arrow-link {
+    padding-block: 0.95rem;
+  }
 }
 
 .tag {
@@ -671,12 +710,13 @@ a.plate:hover img {
 }
 
 .skip-link:focus-visible {
-  top: 1rem;
+  top: calc(1rem + var(--safe-top));
 }
 
 .scroll-progress {
   position: fixed;
-  inset: 0 0 auto 0;
+  /* Below the status bar on a notched phone, where it is otherwise invisible. */
+  inset: var(--safe-top) 0 auto 0;
   z-index: 60;
   height: 2px;
   background: var(--flap-lit);
@@ -687,8 +727,8 @@ a.plate:hover img {
 
 .back-to-top {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: calc(1.25rem + var(--safe-right));
+  bottom: calc(1.25rem + var(--safe-bottom));
   z-index: 60;
   display: grid;
   place-items: center;

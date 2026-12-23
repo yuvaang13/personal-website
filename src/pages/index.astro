@@ -359,7 +359,7 @@ const imageSize = (src?: string) => {
   /* ---------------------------------------------------------------- Hero */
 
   .hero {
-    padding-top: calc(var(--nav-h) + clamp(1.5rem, 3vw, 2.5rem));
+    padding-top: calc(var(--nav-offset) + clamp(1.5rem, 3vw, 2.5rem));
     padding-bottom: clamp(2rem, 3vw, 2.75rem);
   }
 
@@ -762,6 +762,17 @@ const imageSize = (src?: string) => {
     background-size: 100% 1px;
   }
 
+  /* The address is a target, not a caption: give a finger the height the
+     type does not have, and keep the rule under the words rather than
+     under the new padding. */
+  @media (pointer: coarse) {
+    .close__mail {
+      padding-top: 0.85rem;
+      padding-bottom: calc(0.85rem + 0.08em);
+      background-position: 0 calc(100% - 0.85rem);
+    }
+  }
+
   .close__foot {
     display: flex;
     flex-wrap: wrap;
@@ -785,7 +796,7 @@ const imageSize = (src?: string) => {
   /* Short laptop screens: tighten the hero so it still owns the fold. */
   @media (max-height: 820px) {
     .hero {
-      padding-top: calc(var(--nav-h) + 1.25rem);
+      padding-top: calc(var(--nav-offset) + 1.25rem);
       padding-bottom: 1.5rem;
     }
 

@@ -344,7 +344,7 @@ const imageAlt = (project: (typeof allProjects)[number]) =>
     align-items: start;
     padding-top: clamp(1.5rem, 3vw, 2.25rem);
     border-top: 1px solid var(--ink);
-    scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+    scroll-margin-top: calc(var(--nav-offset) + 1.5rem);
   }
 
   .entry--flip .entry__plate {
@@ -353,7 +353,7 @@ const imageAlt = (project: (typeof allProjects)[number]) =>
 
   .entry__plate {
     position: sticky;
-    top: calc(var(--nav-h) + 2rem);
+    top: calc(var(--nav-offset) + 2rem);
   }
 
   .entry__plate .plate img {
@@ -429,7 +429,7 @@ const imageAlt = (project: (typeof allProjects)[number]) =>
     gap: clamp(1rem, 2.5vw, 2rem);
     padding-block: clamp(2rem, 3.5vw, 3rem);
     border-top: 1px solid var(--ink);
-    scroll-margin-top: calc(var(--nav-h) + 1.5rem);
+    scroll-margin-top: calc(var(--nav-offset) + 1.5rem);
   }
 
   .row:last-child {
