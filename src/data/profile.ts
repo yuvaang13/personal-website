@@ -192,6 +192,20 @@ export const projects: Project[] = [
     impactOrder: 4,
   },
   {
+    title: 'LinkedIn Automation',
+    type: 'Browser automation CLI',
+    status: 'Built and tested',
+    summary: 'A LinkedIn auto-connect tool that opens the My Network grow page and sends Connect invitations with human-like pacing, hard caps, and a dry-run mode — disclosed upfront as violating LinkedIn\'s Terms of Service.',
+    details: 'Built with Node.js and Playwright, the tool enforces a 125/day cap and a 100/rolling-week cap persisted across restarts, waits a randomized 5–15 seconds between clicks, and stops immediately on a LinkedIn limit banner, CAPTCHA, or expired session. It skips Follow-only and already-Pending cards, handles the "Send without a note" modal, and ships a CLI menu, persistent Chrome login, config validation, and 17 tests against local HTML fixtures. Automating LinkedIn actions violates its Terms of Service and risks invitation restrictions or account limitation; caps reduce risk but cannot eliminate it.',
+    tags: ['Node.js', 'Playwright', 'Automation', 'CLI', 'Testing'],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/yuvaang13/linkedin-automation' },
+      { label: 'Live page', href: 'https://linkedinauto1.vercel.app' },
+    ],
+    featured: false,
+    impactOrder: 5,
+  },
+  {
     title: 'FTC Team Tesseract — Robotics Software',
     type: 'FTC Robotics Competition',
     status: 'Active season (2025-2026)',
