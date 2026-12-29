@@ -154,6 +154,22 @@ export const projects: Project[] = [
     impactOrder: 1,
   },
   {
+    title: 'Strand',
+    type: 'In-browser computer vision hair type detector',
+    status: 'Live — 100% in-browser',
+    summary:
+      'An AI-assisted hair type detector that reads your natural curl pattern from a live camera feed and estimates where you sit on the 1A–4C scale, with every frame measured and discarded locally.',
+    details:
+      'A guided camera flow checks lighting, head position, and hair visibility before classifying, so poor conditions produce actionable guidance instead of a confident guess. The visible hair region is located with MediaPipe Face Landmarker and measured with FFT-based orientation statistics, LBP entropy, wave frequency, and a radial spectrum, then matched against 12 reference prototypes. Buzz cuts and bare scalps are answered N/A rather than forced into a type. The shipped classifier is an honest feature-based baseline: the score is labelled a relative pattern-match score, not a trained model or calibrated probability. Nothing is uploaded, stored, or sent to a server.',
+    tags: ['Computer Vision', 'MediaPipe', 'Next.js', 'TypeScript', 'Privacy-first'],
+    links: [
+      { label: 'Live app', href: 'https://hairtypedetect.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/yuvaang13/hair-type-detector' },
+    ],
+    featured: true,
+    impactOrder: 2,
+  },
+  {
     title: 'ClearEye',
     type: 'Computer vision health concept',
     status: 'Independent concept study',

@@ -148,7 +148,7 @@ const imageSize = (src?: string) => {
     <div class="wrap">
       <div class="sec-head">
         <h2 id="work-title" class="h2 sec-head__title">Selected work</h2>
-        <p class="sec-head__meta">01 / Plates<br />Four projects, 2026</p>
+        <p class="sec-head__meta">01 / Plates<br />{leftColumn.length + rightColumn.length} projects, 2026</p>
       </div>
 
       <div class="work-grid">
@@ -243,7 +243,7 @@ const imageSize = (src?: string) => {
 
       <div class="work-foot">
         <a href="/projects" class="arrow-link">
-          All nine projects
+          All {projects.length} projects
           <Arrow size={14} />
         </a>
       </div>
