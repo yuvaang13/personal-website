@@ -166,6 +166,7 @@ export const projects: Project[] = [
       { label: 'Live app', href: 'https://hairtypedetect.vercel.app' },
       { label: 'GitHub', href: 'https://github.com/yuvaang13/hair-type-detector' },
     ],
+    image: '/projects/strand.jpg',
     featured: true,
     impactOrder: 2,
   },

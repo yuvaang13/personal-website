@@ -26,13 +26,17 @@ const pad = (value: number) => String(value).padStart(2, '0');
 const imageSize = (src?: string) => {
   if (src?.includes('tesseract')) return { width: 1400, height: 1050 };
   if (src?.includes('infinit')) return { width: 1536, height: 1024 };
+  if (src?.includes('strand')) return { width: 2048, height: 1255 };
   return { width: 1920, height: 1080 };
 };
 
-const imageAlt = (project: (typeof allProjects)[number]) =>
-  project.image?.includes('tesseract')
-    ? 'Team Tesseract after winning the 1st Place Inspire Award at the 2026 Bedford qualifier'
-    : `${project.title} title plate`;
+const imageAlt = (project: (typeof allProjects)[number]) => {
+  if (project.image?.includes('tesseract'))
+    return 'Team Tesseract after winning the 1st Place Inspire Award at the 2026 Bedford qualifier';
+  if (project.image?.includes('strand'))
+    return 'Strand live hair analysis screen showing face landmarks and head-position guidance';
+  return `${project.title} title plate`;
+};
 ---
 
 <PageShell
