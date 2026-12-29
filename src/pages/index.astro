@@ -11,7 +11,17 @@ const featured = projects.filter((project) => project.featured).sort((a, b) => a
 const byTitle = (title: string) => featured.find((project) => project.title === title)!;
 
 const leftColumn = [byTitle('Auren'), byTitle('ClearEye')];
-const rightColumn = [byTitle('Infinit AI'), byTitle('Verus')];
+const rightColumn = [byTitle('Infinit AI'), byTitle('Strand')];
+
+const strandWork = [
+  'Real-time computer vision and image processing',
+  'Detecting facial landmarks and estimating head position',
+  'Extracting visual patterns from hair',
+  'Building a guided, interactive user experience',
+  'Keeping everything privacy-focused, with image processing local in the browser',
+];
+
+const strand = byTitle('Strand');
 
 const recognition = [
   { value: 'Solver', sub: 'MIT Solve — AI For A Better World' },
@@ -251,12 +261,76 @@ const imageSize = (src?: string) => {
     </div>
   </section>
 
-  <!-- 02 — Practice -->
+  <!-- 02 — The story behind Strand -->
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="story-title" class="h2 sec-head__title">The story behind Strand.</h2>
+        <p class="sec-head__meta">02 / Origin<br />{strand.type}</p>
+      </div>
+
+      <div class="story__grid">
+        <div class="story__narrative">
+          <p class="lead">
+            I built Strand, an AI-assisted hair type detector that uses computer vision to
+            estimate natural curl patterns through a live camera feed.
+          </p>
+          <p class="body">
+            The idea started when I was growing out my hair and experimenting with making my
+            own curly hair products. Along the way, I became interested in understanding
+            different curl patterns and realized that figuring out your own hair type isn’t
+            always straightforward. I thought it would be interesting to see if I could build
+            something to make that easier — so I turned the idea into a computer vision project.
+          </p>
+          <p class="body">
+            Strand guides users through a series of camera and lighting checks, then analyzes
+            hair texture, strand orientation, and wave patterns to estimate hair type on the
+            1A–4C scale. The current classifier is an experimental, feature-based baseline,
+            with plenty of room to improve through a trained machine learning model and a
+            larger labeled dataset.
+          </p>
+          <p class="lead story__aside">
+            Always fun to take a random idea and see how far I can build it.
+          </p>
+          <div class="story__links">
+            <a
+              href={strand.links?.[0].href ?? 'https://hairtypedetect.vercel.app'}
+              class="arrow-link"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Try Strand
+              <Arrow size={14} />
+            </a>
+            <a href={`/projects#project-${slugify(strand.title)}`} class="arrow-link">
+              Full project entry
+              <Arrow size={14} />
+            </a>
+          </div>
+        </div>
+
+        <div class="story__work">
+          <p class="mono story__label">A few things I worked on</p>
+          <ol class="story__list">
+            {strandWork.map((item, index) => (
+              <li class="story__item">
+                <span class="mono story__num">0{index + 1}</span>
+                <span class="body">{item}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="mono story__note">100% in-browser · no uploads</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 — Practice -->
   <section class="section practice" aria-labelledby="practice-title">
     <div class="wrap">
       <div class="sec-head">
         <h2 id="practice-title" class="h2 sec-head__title">The practice</h2>
-        <p class="sec-head__meta">02 / Three directions<br />Build, compete, teach</p>
+        <p class="sec-head__meta">03 / Three directions<br />Build, compete, teach</p>
       </div>
 
       <div class="practice__grid">
@@ -283,7 +357,7 @@ const imageSize = (src?: string) => {
     <div class="wrap">
       <div class="mentor__grid">
         <div class="mentor__side">
-          <p class="mono">03 / Mentorship</p>
+          <p class="mono">04 / Mentorship</p>
           <p class="mono mentor__side-note">FIRST LEGO League<br />Bicentennial Elementary</p>
         </div>
 
@@ -312,7 +386,7 @@ const imageSize = (src?: string) => {
         <h2 id="about-preview-title" class="h2 sec-head__title">
           Selected projects, competitions, and technical interests.
         </h2>
-        <p class="sec-head__meta">04 / About<br />Work in progress</p>
+        <p class="sec-head__meta">05 / About<br />Work in progress</p>
       </div>
 
       <div class="about-preview">
@@ -589,6 +663,81 @@ const imageSize = (src?: string) => {
     border-top: 1px solid var(--rule);
   }
 
+  /* ------------------------------------------------------ Strand origin */
+
+  .story {
+    border-top: 1px solid var(--ink);
+  }
+
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .story__narrative > :first-child {
+    margin-top: 0;
+  }
+
+  .story__narrative .lead,
+  .story__narrative .body {
+    margin: 1.1rem 0 0;
+    max-width: 54ch;
+  }
+
+  .story__narrative .lead:first-child,
+  .story__narrative .story__aside {
+    color: var(--ink);
+  }
+
+  .story__narrative .story__aside {
+    margin-top: 1.75rem;
+  }
+
+  .story__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2rem;
+    margin-top: 1.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .story__work {
+    border-top: 1px solid var(--ink);
+    padding-top: 0.85rem;
+  }
+
+  .story__label {
+    margin: 0 0 1rem;
+  }
+
+  .story__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .story__item {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .story__num {
+    color: var(--muted);
+    font-size: 0.54rem;
+  }
+
+  .story__note {
+    margin: 1.1rem 0 0;
+    color: var(--muted);
+  }
+
   /* -------------------------------------------------------------- Practice */
 
   .practice {
@@ -819,8 +968,13 @@ const imageSize = (src?: string) => {
       grid-template-columns: 1fr;
     }
 
-    .dossier {
+    .dossier,
+    .story__work {
       max-width: 34rem;
+    }
+
+    .story__grid {
+      grid-template-columns: 1fr;
     }
 
     .practice__grid {
